@@ -41,3 +41,9 @@ git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"
 ```
 
+## Bonus
+
+```bash
+git remote add origin https://yogeshkanna@bitbucket.org/manufacturing-product/flutter-yk.git
+```
+
