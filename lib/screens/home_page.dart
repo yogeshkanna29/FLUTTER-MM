@@ -32,8 +32,15 @@ class _HomePageState extends State<HomePage> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: _appBar(),
-
+        appBar: _appBar(
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: "Users"),
+              Tab(text: "Mail"),
+              Tab(text: "Notifications"),
+            ],
+          ),
+        ),
         body: const TabBarView(
           children: [
             UserListPage(),
@@ -48,15 +55,7 @@ class _HomePageState extends State<HomePage> {
   // ================= MOBILE =================
   Widget _mobileScaffold() {
     return Scaffold(
-      appBar: _appBar(
-        bottom: const TabBar(
-          tabs: [
-            Tab(text: "Users"),
-            Tab(text: "Mail"),
-            Tab(text: "Notifications"),
-          ],
-        ),
-      ),
+      appBar: _appBar(),
 
       body: _getMobilePage(),
 
