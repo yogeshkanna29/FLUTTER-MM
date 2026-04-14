@@ -1,3 +1,4 @@
+import 'package:birdle/screens/home_page.dart';
 import 'package:birdle/screens/user_list.dart';
 import 'package:flutter/material.dart';
 import 'package:birdle/theme/theme_provider.dart';
@@ -16,10 +17,14 @@ class MyApp extends StatelessWidget {
       builder: (context, ThemeMode mode, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: ThemeData.light(),
-          darkTheme: ThemeData.dark(),
+          theme: ThemeData.light().copyWith(
+            textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Poppins'),
+          ),
+          darkTheme: ThemeData.dark().copyWith(
+            textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Poppins'),
+          ),
           themeMode: mode,
-          home: const UserListPage(),
+          home: const HomePage(),
         );
       },
     );
