@@ -20,7 +20,16 @@ class UserCard extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(child: Text('${index + 1}')),
         title: Text(item['name'] ?? ''),
-        subtitle: Text(item['email'] ?? ''),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(item['email'] ?? ''),
+            Text(
+              "Role: ${item['role'] ?? 'N/A'}",
+              style: const TextStyle(fontSize: 12, color: Colors.deepPurple, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
         trailing: PopupMenuButton(
           onSelected: (value) {
             if (value == 'edit') {
@@ -33,6 +42,11 @@ class UserCard extends StatelessWidget {
           },
           itemBuilder: (context) {
             return [
+              PopupMenuItem(
+                enabled: false,
+                value: 'send_email',
+                child: Text('Send Email'),
+              ),
               PopupMenuItem(value: 'edit', child: Text('Edit')),
               PopupMenuItem(value: 'delete', child: Text('Delete')),
             ];
