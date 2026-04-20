@@ -1,4 +1,6 @@
+import 'package:birdle/controller/auth/auth_wrapper.dart';
 import 'package:birdle/screens/home_page.dart';
+import 'package:birdle/screens/login_screen.dart';
 import 'package:birdle/screens/user_list.dart';
 import 'package:flutter/material.dart';
 import 'package:birdle/theme/theme_provider.dart';
@@ -24,7 +26,7 @@ class MyApp extends StatelessWidget {
             textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Poppins'),
           ),
           themeMode: mode,
-          home: const HomePage(),
+          home: const AuthWrapper(),
         );
       },
     );

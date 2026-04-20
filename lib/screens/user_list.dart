@@ -1,8 +1,10 @@
+import 'package:birdle/controller/user_controller.dart';
 import 'package:birdle/screens/add_page.dart';
-import 'package:birdle/services/user_service.dart';
-import 'package:birdle/utils/snackbar_helper.dart';
+// import 'package:birdle/services/socket_service.dart';
 import 'package:birdle/widget/user_card.dart';
 import 'package:flutter/material.dart';
+
+final controller = UserController();
 
 class UserListPage extends StatefulWidget {
   const UserListPage({super.key});
@@ -15,16 +17,46 @@ class _UserListPageState extends State<UserListPage> {
   bool isLoading = true;
   List items = [];
 
+  // final SocketService socketService = SocketService();
+
   // Init State
   @override
   void initState() {
     super.initState();
+
+    getUserProfile('yogeshkannasj@gmail.com');
     fetchUsers();
+
+    // socketService.connect("1");
+
+    // socketService.onNotification((data) {
+    //   if (!mounted) return;
+
+    //   final message = data['message']?.toString() ?? '';
+
+    //   ScaffoldMessenger.of(
+    //     context,
+    //   ).showSnackBar(SnackBar(content: Text(message)));
+    // });
   }
 
   @override
   Widget build(BuildContext context) {
-    return _userLists(context);
+    bool isMobile = MediaQuery.of(context).size.width < 600;
+    return Scaffold(
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(
+          right: isMobile ? 50 : 70,
+          bottom: isMobile ? 10 : 20,
+        ),
+        child: FloatingActionButton.extended(
+          onPressed: () => navigateToAddPage(context),
+          label: isMobile ? const Icon(Icons.add) : const Text('Add User'),
+        ),
+      ),
+
+      body: _userLists(context),
+    );
   }
 
   // User List Widget
@@ -52,6 +84,7 @@ class _UserListPageState extends State<UserListPage> {
                 item: item,
                 navigateEdit: navigateToEditPage,
                 deleteById: deleteById,
+                sendEmail: sendEmail,
               );
             },
           ),
@@ -64,21 +97,21 @@ class _UserListPageState extends State<UserListPage> {
   // Fetches users from the API
 
   Future<void> fetchUsers() async {
-    try {
-      final response = await UserService.fetchUsers();
+    final response = await controller.fetchUsers(context);
 
-      if (response != null) {
-        setState(() {
-          items = response;
-        });
-      } else {
-        ShowErrorMessage(context, message: 'Something went wrong');
-      }
+    if (response != null) {
       setState(() {
+        items = response;
         isLoading = false;
       });
-    } catch (e) {
-      print("Exception: $e");
+    }
+  }
+
+  Future<void> getUserProfile(String email) async {
+    final response = await controller.getProfile(context, email);
+
+    if (response != null) {
+      print("User profile fetched successfully $response");
     }
   }
 
@@ -98,7 +131,7 @@ class _UserListPageState extends State<UserListPage> {
 
   // Add users from the API
 
-  Future<void> navigateToAddPage() async {
+  Future<void> navigateToAddPage(BuildContext context) async {
     final route = MaterialPageRoute(builder: (context) => AddUserPage());
     final result = await Navigator.push(context, route);
 
@@ -110,17 +143,19 @@ class _UserListPageState extends State<UserListPage> {
   // Delete users from the API
 
   Future<void> deleteById(String id) async {
-    // Delete the item
-    final isSuccess = await UserService.deleteById(id);
+    final isSuccess = await controller.deleteUser(context, id);
+
     if (isSuccess) {
-      // Remove item from the list
-      final filtered = items.where((element) => element['id'] != id).toList();
       setState(() {
-        items = filtered;
+        items = items.where((e) => e['id'] != id).toList();
       });
-    } else {
-      // Show error
-      ShowErrorMessage(context, message: 'Unable to Delete');
     }
+  }
+
+  // Send email to the API
+
+  Future<void> sendEmail(String email) async {
+    // Implementation for sending email
+    final isSuccess = await controller.sendEmailToUser(context, email);
   }
 }

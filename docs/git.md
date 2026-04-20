@@ -1,5 +1,3 @@
-
-
 ## 1. Check Which GitHub Repo You’re Connected To
 
 ```bash
@@ -47,3 +45,26 @@ git config --global user.email "your-email@example.com"
 git remote add origin https://yogeshkanna@bitbucket.org/manufacturing-product/flutter-yk.git
 ```
 
+## 1. Push your renamed branch to remote (new name)
+
+```bash
+git push origin 01_user_management_crud_operations
+```
+
+## 2. Set upstream tracking to the new branch
+
+```bash
+git branch --set-upstream-to=origin/01_user_management_crud_operations
+```
+
+## 3. (Optional) Delete old remote branch
+
+```bash
+git push origin --delete user_management_crud_operations
+```
+
+## Quick one-liner (recommended)
+
+```bash
+git push -u origin 01_user_management_crud_operations
+```

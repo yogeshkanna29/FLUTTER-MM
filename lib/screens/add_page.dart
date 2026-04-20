@@ -100,7 +100,7 @@ class _AddUserPageState extends State<AddUserPage> {
 
     final body = {"name": name, "email": email};
     // Submit data to the server
-    final url = "http://localhost:4000/users/create";
+    final url = "http://localhost:5000/users/create";
     final uri = Uri.parse(url);
     final response = await http.post(
       uri,
