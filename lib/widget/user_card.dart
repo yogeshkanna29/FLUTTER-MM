@@ -5,12 +5,14 @@ class UserCard extends StatelessWidget {
   final Map item;
   final Function(Map) navigateEdit;
   final Function(String) deleteById;
+  final Function(String) sendEmail;
   const UserCard({
     super.key,
     required this.index,
     required this.item,
     required this.navigateEdit,
     required this.deleteById,
+    required this.sendEmail,
   });
 
   @override
@@ -26,7 +28,11 @@ class UserCard extends StatelessWidget {
             Text(item['email'] ?? ''),
             Text(
               "Role: ${item['role'] ?? 'N/A'}",
-              style: const TextStyle(fontSize: 12, color: Colors.deepPurple, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.deepPurple,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
@@ -37,13 +43,17 @@ class UserCard extends StatelessWidget {
               navigateEdit(item);
             } else if (value == 'delete') {
               // Delete and remove the item
-              deleteById(id);
+              // deleteById(id);
+              _deleteConfirmationPopup(context);
+            } else if (value == 'send_email') {
+              // Send Email
+              sendEmail(item['email']);
             }
           },
           itemBuilder: (context) {
             return [
               PopupMenuItem(
-                enabled: false,
+                // enabled: false,
                 value: 'send_email',
                 child: Text('Send Email'),
               ),
@@ -53,6 +63,29 @@ class UserCard extends StatelessWidget {
           },
         ),
         // trailing: Text(item['role'] ?? ''),
+      ),
+    );
+  }
+
+  Future<dynamic> _deleteConfirmationPopup(BuildContext context) {
+    return showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete'),
+        content: Text('Delete ${item['name']}?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context), // cancel
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              deleteById(item['id']);
+            },
+            child: const Text('Delete'),
+          ),
+        ],
       ),
     );
   }
