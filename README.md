@@ -1,6 +1,6 @@
-# table_viewer
+# Database_viewer
 
-A new Flutter project.
+Created a view of data tables from postgres data via API services (Flutter + NestJS).
 
 ## Getting Started
 
@@ -15,3 +15,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+
+<video controls src="Screencast from 2026-04-24 17-05-41.webm" title="Database_Viewer_Video"></video>
