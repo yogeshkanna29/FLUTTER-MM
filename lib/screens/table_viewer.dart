@@ -3,6 +3,10 @@ import 'package:table_viewer/services/api_service.dart';
 import 'package:table_viewer/widget/dropdown_with_search.dart';
 import 'package:table_viewer/widget/search_field.dart';
 
+// ignore: deprecated_member_use
+import 'dart:html' as html;
+import 'package:excel/excel.dart';
+
 class TableViewer extends StatefulWidget {
   const TableViewer({super.key});
 
@@ -30,7 +34,7 @@ class _TableViewerState extends State<TableViewer> {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            // Refresh Tables & Download Buttons
+            // Refresh Tables & Export Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -41,9 +45,9 @@ class _TableViewerState extends State<TableViewer> {
                 ),
 
                 ElevatedButton.icon(
-                  onPressed: () => {},
+                  onPressed: showExportOptions,
                   icon: const Icon(Icons.download, color: Colors.blue),
-                  label: const Text('Download'),
+                  label: const Text('Export'),
                 ),
               ],
             ),
@@ -113,6 +117,33 @@ class _TableViewerState extends State<TableViewer> {
           ],
         ),
       ),
+    );
+  }
+
+  void showExportOptions() {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: const Text("Download CSV"),
+              onTap: () {
+                Navigator.pop(context);
+                exportToCSVWeb();
+              },
+            ),
+            ListTile(
+              title: const Text("Download Excel"),
+              onTap: () {
+                Navigator.pop(context);
+                exportToExcelWeb();
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -214,5 +245,74 @@ class _TableViewerState extends State<TableViewer> {
     }
 
     return value.toString();
+  }
+
+  Future<void> exportToCSVWeb() async {
+    if (tableData.isEmpty) return;
+
+    List<List<dynamic>> rows = [];
+
+    // Header
+    rows.add(columns);
+
+    // Data
+    for (var row in tableData) {
+      rows.add(columns.map((col) => formatCellValue(row[col])).toList());
+    }
+
+    String csvData = rows.map((e) => e.join(",")).join("\n");
+
+    final blob = html.Blob([csvData]);
+    final url = html.Url.createObjectUrlFromBlob(blob);
+
+    final anchor = html.AnchorElement(href: url)
+      ..setAttribute("download", "${selectedTable ?? 'data'}.csv")
+      ..click();
+
+    html.Url.revokeObjectUrl(url);
+  }
+
+  Future<void> exportToExcelWeb() async {
+    if (tableData.isEmpty) return;
+
+    var excel = Excel.createExcel();
+    Sheet sheet = excel['Sheet1'];
+
+    // Header
+    for (int i = 0; i < columns.length; i++) {
+      sheet
+              .cell(CellIndex.indexByColumnRow(columnIndex: i, rowIndex: 0))
+              .value =
+          columns[i];
+    }
+
+    // Data
+    for (int rowIndex = 0; rowIndex < tableData.length; rowIndex++) {
+      final row = tableData[rowIndex];
+
+      for (int colIndex = 0; colIndex < columns.length; colIndex++) {
+        sheet
+            .cell(
+              CellIndex.indexByColumnRow(
+                columnIndex: colIndex,
+                rowIndex: rowIndex + 1,
+              ),
+            )
+            .value = formatCellValue(
+          row[columns[colIndex]],
+        );
+      }
+    }
+
+    final bytes = excel.encode();
+
+    final blob = html.Blob([bytes]);
+    final url = html.Url.createObjectUrlFromBlob(blob);
+
+    final anchor = html.AnchorElement(href: url)
+      ..setAttribute("download", "${selectedTable ?? 'data'}.xlsx")
+      ..click();
+
+    html.Url.revokeObjectUrl(url);
   }
 }
