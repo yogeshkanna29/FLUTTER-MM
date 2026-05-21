@@ -1,5 +1,6 @@
 import 'package:birdle/controller/auth/auth_service.dart';
 import 'package:birdle/screens/email_page.dart';
+import 'package:birdle/screens/entire_database.dart';
 import 'package:birdle/screens/notification_page.dart';
 import 'package:birdle/screens/user_list.dart';
 import 'package:birdle/screens/login_screen.dart';
@@ -86,19 +87,31 @@ class _HomePageState extends State<HomePage> {
   // ================= WEB =================
   Widget _webScaffold() {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: _appBar(
           bottom: const TabBar(
+            indicatorColor: Colors.orange,
+            labelColor: Colors.orange,
+            mouseCursor: SystemMouseCursors.click,
             tabs: [
-              Tab(text: "Users"),
-              Tab(text: "Mail"),
-              Tab(text: "Notifications"),
+              Tab(text: "Users", icon: Icon(Icons.supervisor_account)),
+              Tab(text: "Mail", icon: Icon(Icons.mail_rounded)),
+              Tab(text: "Notifications", icon: Icon(Icons.notifications)),
+              Tab(
+                text: "Entire Database",
+                icon: Icon(Icons.brightness_5_sharp),
+              ),
             ],
           ),
         ),
         body: const TabBarView(
-          children: [UserListPage(), EmailTablePage(), NotificationPage()],
+          children: [
+            UserListPage(),
+            EmailTablePage(),
+            NotificationPage(),
+            EntireDatabasePage(),
+          ],
         ),
         drawer: _drawerMenu(),
       ),
@@ -115,7 +128,7 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
-        selectedItemColor: Colors.deepPurple,
+        selectedItemColor: Colors.orange,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Users'),
           BottomNavigationBarItem(
@@ -136,12 +149,12 @@ class _HomePageState extends State<HomePage> {
   PreferredSizeWidget _appBar({PreferredSizeWidget? bottom}) {
     return AppBar(
       title: const Text(
-        'Users Management - CRUD',
-        style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold),
+        'User Management - CRUD',
+        style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
       ),
       actions: [
         IconButton(
-          icon: const Icon(Icons.brightness_6, color: Colors.deepPurple),
+          icon: const Icon(Icons.brightness_6, color: Colors.orange),
           onPressed: () {
             ThemeProvider.toggleTheme();
           },
@@ -172,10 +185,10 @@ class _HomePageState extends State<HomePage> {
         children: [
           DrawerHeader(
             decoration: BoxDecoration(
-              color: Colors.deepPurple,
+              color: Colors.orange,
             ), // BoxDecoration
             child: UserAccountsDrawerHeader(
-              decoration: BoxDecoration(color: Colors.deepPurple),
+              decoration: BoxDecoration(color: Colors.orange),
               accountName: Text(
                 userInfo?['name'] ?? 'No Name',
                 style: TextStyle(fontSize: 18),
@@ -186,7 +199,7 @@ class _HomePageState extends State<HomePage> {
                 backgroundColor: Colors.grey[200],
                 child: Text(
                   userInfo?['name']?.substring(0, 1).toUpperCase() ?? 'NA',
-                  style: TextStyle(fontSize: 30.0, color: Colors.deepPurple),
+                  style: TextStyle(fontSize: 30.0, color: Colors.orange),
                 ), // Text
               ), // CircleAvatar
             ), // UserAccountDrawerHeader
@@ -247,6 +260,8 @@ class _HomePageState extends State<HomePage> {
         return const EmailTablePage();
       case 2:
         return const NotificationPage();
+      case 3:
+        return const EntireDatabasePage();
       default:
         return const UserListPage();
     }

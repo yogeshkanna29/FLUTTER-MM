@@ -181,7 +181,7 @@ class CustomInputField extends StatelessWidget {
       obscureText: obscureText,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: Colors.deepPurple),
+        prefixIcon: Icon(icon, color: Colors.orange),
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: Colors.grey.shade100,
@@ -199,7 +199,7 @@ class CustomInputField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.deepPurple, width: 1.5),
+          borderSide: const BorderSide(color: Colors.orange, width: 1.5),
         ),
       ),
     );

@@ -1,7 +1,4 @@
 import 'package:birdle/controller/auth/auth_wrapper.dart';
-import 'package:birdle/screens/home_page.dart';
-import 'package:birdle/screens/login_screen.dart';
-import 'package:birdle/screens/user_list.dart';
 import 'package:flutter/material.dart';
 import 'package:birdle/theme/theme_provider.dart';
 
@@ -18,6 +15,7 @@ class MyApp extends StatelessWidget {
       valueListenable: ThemeProvider.themeNotifier,
       builder: (context, ThemeMode mode, _) {
         return MaterialApp(
+          title: 'CRUD App',
           debugShowCheckedModeBanner: false,
           theme: ThemeData.light().copyWith(
             textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Poppins'),
