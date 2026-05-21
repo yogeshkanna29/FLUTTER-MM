@@ -15,7 +15,7 @@ class ApiService {
       body: jsonEncode({"email": email, "password": password}),
     );
 
-    return jsonDecode(response.body);
+    return jsonDecode(response?.body ?? '{}');
   }
 
   // REGISTER API

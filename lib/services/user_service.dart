@@ -87,4 +87,17 @@ class UserService {
     );
     return response.statusCode == 201;
   }
+
+  static Future<Map<String, dynamic>?> getEntireDatabase() async {
+    final url = 'http://localhost:5000/users/getEntireDatabase';
+    final uri = Uri.parse(url);
+
+    final response = await http.get(uri);
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body); 
+    } else {
+      return null;
+    }
+  }
 }

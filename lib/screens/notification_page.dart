@@ -17,13 +17,12 @@ class _NotificationPageState extends State<NotificationPage> {
   @override
   void initState() {
     super.initState();
-
     // API called ONLY ONCE
     _userFuture = AuthService.getUserDetails();
   }
 
   final ButtonStyle flatButtonStyle = TextButton.styleFrom(
-    foregroundColor: Colors.deepPurpleAccent,
+    foregroundColor: Colors.orangeAccent,
     backgroundColor: Colors.white,
     textStyle: const TextStyle(fontWeight: FontWeight.bold),
     minimumSize: const Size(88, 36),
@@ -34,7 +33,7 @@ class _NotificationPageState extends State<NotificationPage> {
   );
 
   final ButtonStyle raisedButtonStyle = ElevatedButton.styleFrom(
-    foregroundColor: Colors.deepPurpleAccent,
+    foregroundColor: Colors.orangeAccent,
     backgroundColor: Colors.white,
     minimumSize: const Size(88, 36),
     textStyle: const TextStyle(fontWeight: FontWeight.bold),
