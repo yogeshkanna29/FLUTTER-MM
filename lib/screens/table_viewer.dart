@@ -3,9 +3,9 @@ import 'package:table_viewer/services/api_service.dart';
 import 'package:table_viewer/widget/dropdown_with_search.dart';
 import 'package:table_viewer/widget/search_field.dart';
 
-// ignore: deprecated_member_use
+// ignore: avoid_web_libraries_in_flutter, deprecated_member_use
 import 'dart:html' as html;
-import 'package:excel/excel.dart';
+import 'package:excel/excel.dart' hide Border;
 
 class TableViewer extends StatefulWidget {
   const TableViewer({super.key});
@@ -27,6 +27,12 @@ class _TableViewerState extends State<TableViewer> {
   bool isAscending = true;
 
   @override
+  void initState() {
+    fetchTables();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Database Viewer'), centerTitle: true),
@@ -40,13 +46,13 @@ class _TableViewerState extends State<TableViewer> {
               children: [
                 ElevatedButton.icon(
                   onPressed: fetchTables,
-                  icon: const Icon(Icons.refresh, color: Colors.blue),
+                  icon: const Icon(Icons.refresh, color: Colors.greenAccent),
                   label: const Text('Refresh'),
                 ),
 
                 ElevatedButton.icon(
                   onPressed: showExportOptions,
-                  icon: const Icon(Icons.download, color: Colors.blue),
+                  icon: const Icon(Icons.download, color: Colors.greenAccent),
                   label: const Text('Export'),
                 ),
               ],
@@ -81,42 +87,73 @@ class _TableViewerState extends State<TableViewer> {
             const SizedBox(height: 10),
 
             // Data Table
-            Expanded(
-              child: tableData.isEmpty
-                  ? _imageNotFound()
-                  : SingleChildScrollView(
+            if (tableData.isEmpty)
+              Expanded(child: _imageNotFound())
+            else
+              Flexible(
+                child: Scrollbar(
+                  thumbVisibility: true,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
-                        child: DataTable(
-                          sortColumnIndex: sortColumn != null
-                              ? columns.indexOf(sortColumn!)
-                              : null,
-                          sortAscending: isAscending,
-                          columns: columns.map((col) {
-                            return DataColumn(
-                              label: Text(col),
-                              onSort: (index, ascending) {
-                                sortData(col, ascending);
-                              },
-                            );
-                          }).toList(),
-                          rows: filteredData.map((row) {
-                            return DataRow(
-                              cells: columns.map((col) {
-                                return DataCell(
-                                  Text(formatCellValue(row[col])),
-                                );
-                              }).toList(),
-                            );
-                          }).toList(),
-                        ),
-                      ),
+                      child: _buildDataTable(),
                     ),
-            ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
+    );
+  }
+
+  DataTable _buildDataTable() {
+    return DataTable(
+      border: TableBorder.all(color: Colors.greenAccent),
+      checkboxHorizontalMargin: 12,
+      clipBehavior: Clip.hardEdge,
+      sortColumnIndex: sortColumn != null ? columns.indexOf(sortColumn!) : null,
+      sortAscending: isAscending,
+      columns: columns.map((col) {
+        return DataColumn(
+          label: Text(col),
+          onSort: (index, ascending) {
+            sortData(col, ascending);
+          },
+        );
+      }).toList(),
+      columnSpacing: 150,
+      dataRowColor:
+          WidgetStateProperty<Color>.fromMap(<WidgetStatesConstraint, Color>{
+            WidgetState.focused: Colors.greenAccent,
+            WidgetState.pressed | WidgetState.hovered: Colors.blue,
+            WidgetState.hovered: Colors.blueAccent,
+            WidgetState.any: Colors.white,
+          }),
+      dataRowMaxHeight: 50,
+      dataTextStyle: const TextStyle(fontSize: 14, color: Colors.black87),
+      dividerThickness: 1,
+      headingRowColor: WidgetStateProperty.all(Colors.green),
+      headingTextStyle: const TextStyle(
+        fontSize: 16,
+        color: Colors.white,
+        fontWeight: FontWeight.bold,
+      ),
+      horizontalMargin: 12,
+      showBottomBorder: true,
+      showCheckboxColumn: true,
+      rows: filteredData.map((row) {
+        return DataRow(
+          cells: columns.map((col) {
+            return DataCell(Column(
+              children: [
+                Text(formatCellValue(row[col])),
+              ],
+            ));
+          }).toList(),
+        );
+      }).toList(),
     );
   }
 

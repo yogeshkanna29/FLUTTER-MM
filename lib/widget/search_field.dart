@@ -11,7 +11,7 @@ class SearchField extends StatelessWidget {
     return TextField(
       decoration: InputDecoration(
         labelText: hint,
-        prefixIcon: const Icon(Icons.search, color: Colors.blue),
+        prefixIcon: const Icon(Icons.search, color: Colors.greenAccent),
 
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
 
@@ -22,10 +22,10 @@ class SearchField extends StatelessWidget {
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.blue, width: 2),
+          borderSide: const BorderSide(color: Colors.greenAccent, width: 2),
         ),
       ),
-      cursorColor: Colors.blue,
+      cursorColor: Colors.greenAccent,
       onChanged: onChanged, 
     );
   }
